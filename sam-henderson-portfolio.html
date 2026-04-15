@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sam Henderson</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #111;
+    --paper: #F5F2EB;
+    --accent: #C84B1F;
+    --mid: #6B6560;
+    --card-bg: #EDEAE2;
+    --tag-bg: #E0DDD5;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: var(--paper);
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    z-index: 100;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.85rem; font-weight: 400; text-decoration: none; color: var(--mid); letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* CLIENT MENU */
+  .client-menu {
+    min-height: 100vh;
+    padding: 9rem 3rem 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .menu-eyebrow {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .menu-eyebrow::before { content: ''; display: inline-block; width: 2rem; height: 1px; background: var(--accent); }
+  .menu-intro {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 4.5rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 4rem;
+    max-width: 700px;
+  }
+  .menu-intro em { font-style: italic; color: var(--accent); }
+
+  .client-list { display: flex; flex-direction: column; }
+
+  .client-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.6rem 0;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: all 0.2s;
+    gap: 2rem;
+  }
+  .client-item:last-child { border-bottom: 1px solid rgba(0,0,0,0.1); }
+  .client-item:hover { padding-left: 1rem; padding-right: 1rem; margin: 0 -1rem; background: var(--card-bg); }
+
+  .client-item-left { display: flex; align-items: baseline; gap: 1.5rem; }
+  .client-num { font-size: 0.75rem; color: var(--mid); letter-spacing: 0.05em; min-width: 2rem; }
+  .client-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+  .client-item:hover .client-name { color: var(--accent); }
+
+  .client-item-right { display: flex; align-items: center; gap: 2rem; }
+  .client-industry {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+  .client-proj-count {
+    font-size: 0.75rem;
+    color: var(--accent);
+    background: rgba(200,75,31,0.08);
+    padding: 0.3rem 0.7rem;
+    letter-spacing: 0.05em;
+  }
+  .client-arrow { font-size: 1.2rem; color: var(--mid); transition: transform 0.2s, color 0.2s; }
+  .client-item:hover .client-arrow { transform: translateX(6px); color: var(--accent); }
+
+  /* WORK PANEL */
+  .work-panel {
+    display: none;
+    padding: 7rem 3rem 5rem;
+    animation: fadeUp 0.4s ease both;
+  }
+  .work-panel.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mid);
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 0;
+    margin-bottom: 3rem;
+    transition: color 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .back-btn:hover { color: var(--accent); }
+
+  .panel-header { margin-bottom: 3rem; }
+  .panel-client-label { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+  .panel-client-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .panel-client-meta { font-size: 0.85rem; color: var(--mid); }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .project-card {
+    background: var(--card-bg);
+    padding: 2rem;
+    position: relative;
+    transition: background 0.2s;
+  }
+  .project-card:hover { background: var(--ink); color: var(--paper); }
+  .project-card:hover .proj-card-type { color: var(--accent); background: rgba(200,75,31,0.15); }
+  .project-card:hover .proj-card-year { color: rgba(245,242,235,0.4); }
+  .project-card:hover .proj-card-desc { color: rgba(245,242,235,0.65); }
+
+  .proj-card-type {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(200,75,31,0.08);
+    padding: 0.3rem 0.7rem;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    transition: color 0.2s, background 0.2s;
+  }
+  .proj-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+  }
+  .proj-card-desc {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--mid);
+    transition: color 0.2s;
+  }
+  .proj-card-year {
+    font-size: 0.75rem;
+    color: var(--mid);
+    margin-top: 1.5rem;
+    transition: color 0.2s;
+  }
+
+  /* ABOUT */
+  .about {
+    padding: 7rem 3rem;
+    background: var(--ink);
+    color: var(--paper);
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .about-label { font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
+  .about-headline { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+  .about-body { font-size: 1.05rem; font-weight: 300; color: rgba(245,242,235,0.65); line-height: 1.8; margin-bottom: 1.5rem; }
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+  .skill-tag { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(245,242,235,0.5); border: 1px solid rgba(245,242,235,0.15); padding: 0.4rem 0.9rem; }
+
+  /* CONTACT */
+  .contact { padding: 7rem 3rem; text-align: center; }
+  .contact-eyebrow { font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
+  .contact-headline { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.0; margin-bottom: 2.5rem; max-width: 700px; margin-left: auto; margin-right: auto; }
+  .contact-headline em { font-style: italic; color: var(--accent); }
+  .contact-email { display: inline-block; font-size: 1.1rem; font-weight: 400; text-decoration: none; color: var(--ink); border-bottom: 2px solid var(--accent); padding-bottom: 0.2rem; transition: color 0.2s; }
+  .contact-email:hover { color: var(--accent); }
+
+  footer { padding: 2rem 3rem; border-top: 1px solid rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
+  .footer-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; }
+  .footer-copy { font-size: 0.8rem; color: var(--mid); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Sam Henderson</div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showMenu()">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- CLIENT MENU -->
+<section class="client-menu" id="client-menu">
+  <p class="menu-eyebrow">Select a client</p>
+  <h1 class="menu-intro">Whose work do you want to <em>explore?</em></h1>
+  <div class="client-list" id="client-list"></div>
+</section>
+
+<!-- WORK PANEL -->
+<div class="work-panel" id="work-panel">
+  <button class="back-btn" onclick="showMenu()">← All clients</button>
+  <div class="panel-header">
+    <p class="panel-client-label">Client</p>
+    <h2 class="panel-client-name" id="panel-name"></h2>
+    <p class="panel-client-meta" id="panel-meta"></p>
+  </div>
+  <div class="project-grid" id="project-grid"></div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div>
+    <p class="about-label">About</p>
+    <h2 class="about-headline">Strategy without ego. Results without noise.</h2>
+  </div>
+  <div>
+    <p class="about-body">I'm Sam — a marketing strategist who's spent seven years helping brands cut through clutter and connect with the right people. I've worked across fintech, consumer goods, healthcare, and professional services.</p>
+    <p class="about-body">I don't believe in vanity metrics or bloated decks. My work is built around clear thinking, honest market insights, and executional rigour.</p>
+    <div class="skills-grid">
+      <span class="skill-tag">Brand Strategy</span>
+      <span class="skill-tag">Go-to-Market</span>
+      <span class="skill-tag">Content Strategy</span>
+      <span class="skill-tag">Positioning</span>
+      <span class="skill-tag">Market Research</span>
+      <span class="skill-tag">Campaign Planning</span>
+      <span class="skill-tag">Paid Media</span>
+      <span class="skill-tag">Copywriting</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <p class="contact-eyebrow">Let's talk</p>
+  <h2 class="contact-headline">Got a project? Let's make it <em>count.</em></h2>
+  <a class="contact-email" href="mailto:sam@samhenderson.com">sam@samhenderson.com</a>
+</section>
+
+<footer>
+  <div class="footer-name">Sam Henderson</div>
+  <div class="footer-copy">© 2025 — Marketing & Strategy</div>
+</footer>
+
+<script>
+const clients = [
+  {
+    name: "Meridian Foods",
+    industry: "Consumer Goods",
+    projects: [
+      { type: "Brand Strategy", name: "Brand relaunch campaign", desc: "Repositioned a legacy food brand for a younger audience, including new messaging, visual identity direction, and a 6-month launch roadmap.", year: "2024" },
+      { type: "Content Strategy", name: "Recipe content programme", desc: "Built an owned-media content engine driving organic traffic and repeat purchase through SEO-led recipe and lifestyle content.", year: "2024" }
+    ]
+  },
+  {
+    name: "Vela Fintech",
+    industry: "Financial Technology",
+    projects: [
+      { type: "Go-to-Market", name: "Market entry playbook", desc: "Developed a full GTM strategy for Vela's expansion into three new European markets, covering segmentation, channel mix, and launch sequencing.", year: "2024" },
+      { type: "Positioning", name: "Competitive positioning", desc: "Conducted a landscape audit and reframed Vela's positioning to clearly differentiate from incumbents on trust and transparency.", year: "2023" }
+    ]
+  },
+  {
+    name: "Northwick Legal",
+    industry: "Professional Services",
+    projects: [
+      { type: "Content Strategy", name: "Content & SEO overhaul", desc: "Restructured their entire digital content library and introduced an editorial calendar that tripled organic inbound leads within 9 months.", year: "2023" }
+    ]
+  },
+  {
+    name: "Bloom Health",
+    industry: "Healthcare",
+    projects: [
+      { type: "Performance", name: "Paid acquisition strategy", desc: "Designed and launched a multi-channel paid strategy across Google and Meta, reducing cost-per-lead by 38% in the first quarter.", year: "2023" },
+      { type: "Brand Strategy", name: "Patient comms framework", desc: "Created a tone-of-voice and messaging framework for patient-facing communications across digital and print touchpoints.", year: "2022" }
+    ]
+  },
+  {
+    name: "Clearwater Capital",
+    industry: "Investment & Finance",
+    projects: [
+      { type: "Positioning", name: "Annual report & narrative", desc: "Shaped the strategic narrative and investor messaging for their 2022 annual report, balancing regulatory requirements with compelling storytelling.", year: "2022" }
+    ]
+  },
+  {
+    name: "Sable Audio",
+    industry: "Consumer Electronics",
+    projects: [
+      { type: "Campaign Strategy", name: "Product launch campaign", desc: "Led end-to-end campaign strategy for a flagship headphone launch, coordinating across PR, influencer, and paid channels to hit a top-10 Amazon ranking in week one.", year: "2022" }
+    ]
+  }
+];
+
+function showMenu() {
+  document.getElementById('client-menu').style.display = 'flex';
+  document.getElementById('work-panel').classList.remove('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showClient(index) {
+  const client = clients[index];
+  document.getElementById('client-menu').style.display = 'none';
+
+  document.getElementById('panel-name').textContent = client.name;
+  document.getElementById('panel-meta').textContent = client.industry + ' · ' + client.projects.length + ' project' + (client.projects.length > 1 ? 's' : '');
+
+  const grid = document.getElementById('project-grid');
+  grid.innerHTML = client.projects.map(p => `
+    <div class="project-card">
+      <span class="proj-card-type">${p.type}</span>
+      <div class="proj-card-name">${p.name}</div>
+      <div class="proj-card-desc">${p.desc}</div>
+      <div class="proj-card-year">${p.year}</div>
+    </div>
+  `).join('');
+
+  const panel = document.getElementById('work-panel');
+  panel.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function buildMenu() {
+  const list = document.getElementById('client-list');
+  list.innerHTML = clients.map((c, i) => `
+    <div class="client-item" onclick="showClient(${i})">
+      <div class="client-item-left">
+        <span class="client-num">0${i + 1}</span>
+        <span class="client-name">${c.name}</span>
+      </div>
+      <div class="client-item-right">
+        <span class="client-industry">${c.industry}</span>
+        <span class="client-proj-count">${c.projects.length} project${c.projects.length > 1 ? 's' : ''}</span>
+        <span class="client-arrow">→</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+buildMenu();
+</script>
+</body>
+</html>
